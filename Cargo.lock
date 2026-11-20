@@ -3,15 +3,6 @@
 version = 4
 
 [[package]]
-name = "aho-corasick"
-version = "1.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
-dependencies = [
- "memchr",
-]
-
-[[package]]
 name = "allocator-api2"
 version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -102,9 +93,9 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "clap"
-version = "4.6.7"
+version = "4.6.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
+checksum = "ac230478587d0269d8d6998b82ae69ea51509d55df66d9e92edd1f986904cd4a"
 dependencies = [
  "clap_builder",
  "clap_derive",
@@ -124,9 +115,9 @@ dependencies = [
 
 [[package]]
 name = "clap_derive"
-version = "4.6.7"
+version = "4.6.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
+checksum = "895c9d8d2ac2dd8b8a29f3724a14e72aaaa6debcf8c38c82f97305c6a172767a"
 dependencies = [
  "heck",
  "proc-macro2",
@@ -136,9 +127,9 @@ dependencies = [
 
 [[package]]
 name = "clap_lex"
-version = "1.1.1"
+version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
+checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
 name = "colorchoice"
@@ -199,6 +190,16 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
+]
+
+[[package]]
+name = "dune"
+version = "0.3.0"
+dependencies = [
+ "clap",
+ "j8",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -331,16 +332,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "913a7d294ad056474749152107309fdee3ec17d2482d1ab70fdc61a81c64b9a3"
 
 [[package]]
-name = "indexmap"
-version = "2.14.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
-dependencies = [
- "equivalent",
- "hashbrown",
-]
-
-[[package]]
 name = "is_terminal_polyfill"
 version = "1.70.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -364,6 +355,8 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 [[package]]
 name = "j8"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "56c20709c494f92103b3b7c2fa2e2fadac3d78b871d94179f16b0d819a0132bc"
 dependencies = [
  "j8binding",
  "j8builtins",
@@ -374,32 +367,29 @@ dependencies = [
  "j8jit",
  "j8lockfree",
  "j8macros",
- "j8napi",
  "j8platform",
- "j8taskqueue",
- "serde",
- "serde_yaml",
 ]
 
 [[package]]
 name = "j8binding"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6c3df70c63a24714404f3b0a6e4d73ecca4c37c9a54a0986a51046cddf9a59b2"
 dependencies = [
  "j8framework",
  "j8lockfree",
- "serde",
- "serde_json",
 ]
 
 [[package]]
 name = "j8builtins"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "361fcf228d8ebdf31cbda42b1b4dfc41de0fe76f09f24f04b3fca94711a217e4"
 dependencies = [
  "j8framework",
  "libm",
  "num-bigint 0.4.8",
  "num-traits",
- "regex",
  "regress",
  "ryu-js",
  "unicode-normalization",
@@ -408,6 +398,8 @@ dependencies = [
 [[package]]
 name = "j8bytecode"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a5e416819ff4b863625a5db21e5037ff55cc2b6f78da8e04bf2e786bffcacad4"
 dependencies = [
  "j8macros",
 ]
@@ -415,6 +407,8 @@ dependencies = [
 [[package]]
 name = "j8compiler"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "637ad286f83315e4988af62f3af11694d55f612508744b7c57b4cd5a2e7bed05"
 dependencies = [
  "j8bytecode",
  "j8framework",
@@ -428,34 +422,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "j8debugger"
-version = "0.4.0"
-dependencies = [
- "clap",
- "j8bytecode",
- "j8compiler",
- "j8framework",
-]
-
-[[package]]
 name = "j8executor"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1c8f260419f756f7f05e983005058b90b175156acdd0dbc64df8974b7623ae13"
 dependencies = [
- "j8builtins",
  "j8bytecode",
  "j8compiler",
  "j8framework",
  "j8lockfree",
- "j8macros",
- "j8platform",
  "ryu-js",
 ]
 
 [[package]]
 name = "j8framework"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "467418e184e09182129c064b32472549db334922f3bf8985b54dfc908c472e2a"
 dependencies = [
  "hashbrown",
+ "j8bytecode",
  "j8lockfree",
  "j8macros",
  "j8taskqueue",
@@ -465,11 +451,14 @@ dependencies = [
  "paragc",
  "rustc-hash",
  "ryu-js",
+ "smol_str",
 ]
 
 [[package]]
 name = "j8jit"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e7d89ccd804b331793178f362e5e15e00850d05ac2c9ae9c1af80c12705096a8"
 dependencies = [
  "j8bytecode",
  "j8executor",
@@ -481,10 +470,14 @@ dependencies = [
 [[package]]
 name = "j8lockfree"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35498a2711ef5e325caa613de737bc1b924f23b1c8db2ccdbe656e6a7a1c833d"
 
 [[package]]
 name = "j8macros"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bd82cf3ea59c45d4cd4bc6cac53b324e23a5c86951f713df398528f4178f9279"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -494,20 +487,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "j8napi"
-version = "0.4.0"
-dependencies = [
- "j8builtins",
- "j8executor",
- "j8framework",
- "j8lockfree",
- "j8platform",
- "num-bigint 0.4.8",
-]
-
-[[package]]
 name = "j8platform"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "70368c164e694a89d49932110b5c687034a9c4eda975b23a6017ebb8a880021f"
 dependencies = [
  "j8framework",
  "moremath",
@@ -516,6 +499,8 @@ dependencies = [
 [[package]]
 name = "j8taskqueue"
 version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8415df21c4b79cd8b51b9cb3ff835f4b91b80b19168740c235a60bc43325ed85"
 dependencies = [
  "j8lockfree",
 ]
@@ -546,9 +531,9 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "mlirformat"
-version = "0.8.2"
+version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "edae6787054f49dee7e997e4a3ca5a4569e965ed7663007f74ee63b6755c303a"
+checksum = "d0d3580014dafcef174f3f839f7a3a3de816bc95708097ff0a6f7adcdf4f2e77"
 dependencies = [
  "mlirformat-macros",
  "moremath",
@@ -559,9 +544,9 @@ dependencies = [
 
 [[package]]
 name = "mlirformat-macros"
-version = "0.8.2"
+version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ce79768ca103ccadcaa966c7f07f4b6ca49f7d098b3ebee7bd62d4b8aa87685"
+checksum = "22efe4ab89dc33a2c174c39ff785c3f0e6c97cd42ad5b581166fe7eb8556d4ac"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -769,9 +754,9 @@ checksum = "97635d924b6f8cb6a0ee66d6b9a4970d6a9c2ab361575e84195fe730820e6601"
 
 [[package]]
 name = "oxc_index"
-version = "5.0.0"
+version = "5.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "191884bee6c3744909a51acc7d78d4ae370d817b25875b10642f632327b6296e"
+checksum = "c448ca664753487e107221c172cb54ac55b500d6a8d7d126507a837f626c1f26"
 dependencies = [
  "nonmax",
  "serde",
@@ -889,9 +874,9 @@ dependencies = [
 
 [[package]]
 name = "paragc"
-version = "0.5.2"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cd5532bdbf7f319fe90ff667bf655d21df30e4c90d1d37a92f21f6c0407c9705"
+checksum = "7a6fe966f014e4b6e6cf635b3e439d7b33e6958111458b3443d1ca73f213a978"
 dependencies = [
  "crossbeam-deque",
  "crossbeam-utils",
@@ -901,9 +886,9 @@ dependencies = [
 
 [[package]]
 name = "paragc-macros"
-version = "0.5.2"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3612c4de01209f30f80c35d06af18aae9f4e835937b2497acf1a9fc7900a256d"
+checksum = "367fa4040c8aa746a1ff38ffb4009eaa6db6ae84851fdefc9608af94d080974f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -989,35 +974,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "regex"
-version = "1.13.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
-dependencies = [
- "aho-corasick",
- "memchr",
- "regex-automata",
- "regex-syntax",
-]
-
-[[package]]
-name = "regex-automata"
-version = "0.4.19"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
-dependencies = [
- "aho-corasick",
- "memchr",
- "regex-syntax",
-]
-
-[[package]]
-name = "regex-syntax"
-version = "0.8.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
-
-[[package]]
 name = "regress"
 version = "0.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1038,12 +994,6 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
-
-[[package]]
-name = "ryu"
-version = "1.0.23"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
 
 [[package]]
 name = "ryu-js"
@@ -1107,19 +1057,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_yaml"
-version = "0.9.34+deprecated"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a8b1a1a2ebf674015cc02edccce75287f1a0130d394307b36743c2f5d504b47"
-dependencies = [
- "indexmap",
- "itoa",
- "ryu",
- "serde",
- "unsafe-libyaml",
-]
-
-[[package]]
 name = "siphasher"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1139,6 +1076,12 @@ name = "smawk"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100"
+
+[[package]]
+name = "smol_str"
+version = "0.3.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eeb7109d23f319619d4cc0de5464613c8b7b1a09db2774a58101459cf6be2f10"
 
 [[package]]
 name = "stable_deref_trait"
@@ -1271,12 +1214,6 @@ name = "unicode-width"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
-
-[[package]]
-name = "unsafe-libyaml"
-version = "0.2.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "673aac59facbab8a9007c7f6108d11f63b603f7cabff99fabf650fea5c32b861"
 
 [[package]]
 name = "utf8_iter"

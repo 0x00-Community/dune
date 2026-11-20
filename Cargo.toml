@@ -1,161 +1,35 @@
 [package]
-name = "j8"
-description = "j8: V8 rewritten in Rust. The root package re-exports the binding macros #[j8::class] / #[j8::object] / #[j8::function] and, by feature, the executor, built-ins, platform, JIT and the other j8 crates"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-autotests = false
-repository.workspace = true
+name = "dune"
+description = "dune: a JavaScript runtime on j8 with a Node-compatible layer and a Web-standard layer"
 readme = "README.md"
-# 只发库本身：tests/test262 子模块有五万多个文件，crates.io 收不下
-include = ["/src", "/tests/binding.rs", "/tests/runtime.rs", "/tests/bindings_more.rs", "/tests/event_loop.rs", "/tests/terminate.rs", "/README.md", "/README.zh-CN.md", "/EMBEDDING.md", "/LICENSE"]
-
-[lib]
-name = "j8"
-path = "src/lib.rs"
-
-[dependencies]
-j8framework.workspace = true
-j8binding.workspace = true
-j8macros.workspace = true
-j8bytecode = { workspace = true, optional = true }
-j8executor = { workspace = true, optional = true }
-j8builtins = { workspace = true, optional = true }
-j8platform = { workspace = true, optional = true }
-j8taskqueue = { workspace = true, optional = true }
-# Always used (the runtime's async queue); the `lockfree` feature only re-exports it
-j8lockfree.workspace = true
-j8compiler = { workspace = true, optional = true }
-j8jit = { workspace = true, optional = true }
-j8napi = { workspace = true, optional = true }
-
-# 根包按 feature 分发；每个子 crate 也单独发在 crates.io，可以直接依赖
-[features]
-default = ["runtime"]
-# 跑 JS 的一套：执行器 + 内建对象 + 标准平台
-runtime = ["executor", "builtins", "platform"]
-# j8::bytecode：字节码定义（JSON 生成）、汇编 / 反汇编
-bytecode = ["dep:j8bytecode"]
-# j8::compiler：JS ⇒ 字节码（oxc 解析）
-compiler = ["dep:j8compiler", "bytecode"]
-# j8::executor：字节码执行器，实现 Engine
-executor = ["dep:j8executor", "compiler"]
-# j8::builtins：内建对象（Intrinsics 的实现）
-builtins = ["dep:j8builtins"]
-# j8::platform：Platform 的标准库实现
-platform = ["dep:j8platform"]
-# j8::taskqueue：无锁数据流任务队列
-taskqueue = ["dep:j8taskqueue"]
-# j8::lockfree：无锁基础件
-lockfree = []
-# j8::jit：字节码 ⇒ MLIR ⇒ x86-64 机器码 + JIT 调度（x86-64 Unix）
-jit = ["executor", "dep:j8jit"]
-# j8::Json<T>: Rust values crossing as JSON-shaped data through serde
-json = ["j8binding/json"]
-# j8::napi：Node-API（原生插件链接的 C 接口）
-napi = ["dep:j8napi"]
-full = ["runtime", "taskqueue", "lockfree", "jit", "json", "napi"]
-
-[dev-dependencies]
-j8executor.workspace = true
-j8builtins.workspace = true
-j8platform.workspace = true
-j8jit.workspace = true
-serde = { version = "1", features = ["derive"] }
-serde_yaml = "0.9"
-
-# test262 conformance (`harness = false`): `cargo test --release --test test262`
-[[test]]
-name = "test262"
-path = "tests/test262.rs"
-harness = false
-
-[[test]]
-name = "binding"
-path = "tests/binding.rs"
-
-[[test]]
-name = "runtime"
-path = "tests/runtime.rs"
-
-[[test]]
-name = "bindings_more"
-path = "tests/bindings_more.rs"
-
-[[test]]
-name = "event_loop"
-path = "tests/event_loop.rs"
-
-[[test]]
-name = "terminate"
-path = "tests/terminate.rs"
-
-[lints]
-workspace = true
-
-[workspace]
-resolver = "3"
-members = ["crates/*", "debugger"]
-
-[workspace.package]
-version = "0.4.0"
+version = "0.3.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/0x00-Community/j8"
+# the name is taken on crates.io
+publish = false
 
-[workspace.dependencies]
-j8framework = { version = "0.4.0", path = "crates/j8framework" }
-j8platform = { version = "0.4.0", path = "crates/j8platform" }
-j8builtins = { version = "0.4.0", path = "crates/j8builtins" }
-j8bytecode = { version = "0.4.0", path = "crates/j8bytecode" }
-j8executor = { version = "0.4.0", path = "crates/j8executor" }
-j8compiler = { version = "0.4.0", path = "crates/j8compiler" }
-j8jit = { version = "0.4.0", path = "crates/j8jit" }
-mlirpass = { version = "=0.10.4", default-features = false, features = ["target.x86_64"] }
-libc = "0.2"
-j8macros = { version = "0.4.0", path = "crates/macros" }
-j8binding = { version = "0.4.0", path = "crates/j8binding" }
-j8napi = { version = "0.4.0", path = "crates/j8napi" }
-j8 = { version = "0.4.0", path = "." }
+# dune is a package of its own, built against the published j8 (not part of the j8 workspace)
+[workspace]
+
+[[bin]]
+name = "dune"
+path = "src/main.rs"
+
+[dependencies]
+j8 = { version = "0.4.0", features = ["runtime", "jit"] }
 clap = { version = "4.6", features = ["derive"] }
-moremath = { version = "=0.2.3", default-features = false }
-libm = "0.2"
-paragc = "0.5.2"
-j8lockfree = { version = "0.4.0", path = "crates/j8lockfree" }
-j8taskqueue = { version = "0.4.0", path = "crates/j8taskqueue" }
-hashbrown = { version = "0.17", default-features = false }
-rustc-hash = { version = "2", default-features = false }
-ryu-js = { version = "1", default-features = false }
-num-bigint = { version = "0.4", default-features = false }
-num-traits = { version = "0.2", default-features = false, features = ["libm"] }
-regress = { version = "0.12", default-features = false, features = ["alloc", "utf16"] }
-regex = { version = "1", default-features = false, features = ["std", "perf"] }
-oxc_allocator = "0.158"
-oxc_ast = "0.158"
-oxc_parser = "0.158"
-oxc_span = "0.158"
-oxc_semantic = "0.158"
-oxc_syntax = "0.158"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 
-[workspace.lints.clippy]
+[lints.clippy]
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 module_name_repetitions = "allow"
 doc_markdown = "allow"
 missing_errors_doc = "allow"
-missing_panics_doc = "allow"
 must_use_candidate = "allow"
-# JS numeric semantics are exact comparisons by definition
-float_cmp = "allow"
-# Short names like a / f / x / y are conventional in built-in functions
-many_single_char_names = "allow"
-# Paired names like args / argc are conventional
-similar_names = "allow"
 # When both branches have bodies, match reads better than if let ... else
 single_match_else = "allow"
-
-[profile.dev]
-debug = "line-tables-only"
-
-[profile.dev.package."*"]
-debug = false
+# Bound functions receive their converted arguments by value
+needless_pass_by_value = "allow"
