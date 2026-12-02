@@ -9,7 +9,7 @@ edition = "2024"
 license = "MIT"
 # the npm packages are laid out from npm/ (see npm/pack.js), not shipped in the crate
 exclude = ["npm", "tests"]
-repository = "https://github.com/0x00-Community/j8"
+repository = "https://github.com/0x00-Community/dune"
 keywords = ["javascript", "runtime", "node", "npm", "j8"]
 categories = ["command-line-utilities", "development-tools"]
 

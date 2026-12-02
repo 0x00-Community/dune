@@ -12,7 +12,7 @@ const path = require('path');
 const SCOPE = '@jabberwocky238';
 const MAIN = `${SCOPE}/dune`;
 const HERE = __dirname;
-const REPOSITORY = { type: 'git', url: 'git+https://github.com/0x00-Community/j8.git', directory: 'dune' };
+const REPOSITORY = { type: 'git', url: 'git+https://github.com/0x00-Community/dune.git' };
 
 const [dist, out] = process.argv.slice(2);
 if (!dist || !out) {
